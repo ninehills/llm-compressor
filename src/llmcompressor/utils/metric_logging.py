@@ -21,6 +21,11 @@ def get_GPU_memory_usage() -> List[Tuple[float, float]]:
     if torch.version.hip:
         return get_GPU_usage_amd()
     else:
+        major, minor = torch.cuda.get_device_capability()
+        if major == 8 and minor == 7:
+            # Jetson ORIN NX
+            logger.warning("Failed to obtain GPU usage for sm_87")
+            return []
         return get_GPU_usage_nv()
 
 
